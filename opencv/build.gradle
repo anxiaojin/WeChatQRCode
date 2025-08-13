@@ -58,7 +58,7 @@
 //
 // - Use find_package() in app/CMakeLists.txt:
 //
-//   find_package(OpenCV 4.9 REQUIRED java)
+//   find_package(OpenCV 4.12 REQUIRED java)
 //   ...
 //   target_link_libraries(native-lib ${OpenCV_LIBRARIES})
 //
@@ -88,11 +88,19 @@
 //   }
 //
 
-plugins {
-    id 'com.android.library'
-    id 'org.jetbrains.kotlin.android'
-    id "com.vanniktech.maven.publish"
+apply plugin: 'com.android.library'
+apply plugin: 'maven-publish'
+try {
+    apply plugin: 'kotlin-android'
+    println "Configure OpenCV with Kotlin"
+} catch (Exception e) {
+    println "Configure OpenCV without Kotlin"
 }
+
+def openCVersionName = "4.12.0"
+def openCVersionCode = ((4 * 100 + 12) * 100 + 0) * 10 + 0
+
+println "OpenCV: " +openCVersionName + " " + project.buildscript.sourceFile
 
 android {
     namespace 'org.opencv'
@@ -152,7 +160,7 @@ android {
 //        }
 //    }
 //
-//    ndkVersion '26.0.10792818'
+//    ndkVersion '27.2.12479018'
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
