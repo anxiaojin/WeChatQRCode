@@ -84,6 +84,105 @@ public class Objdetect {
 
 
     //
+    // C++:  void cv::aruco::drawDetectedMarkers(Mat& image, vector_Mat corners, Mat ids = Mat(), Scalar borderColor = Scalar(0, 255, 0))
+    //
+
+    /**
+     * Draw detected markers in image
+     *
+     * @param image input/output image. It must have 1 or 3 channels. The number of channels is not altered.
+     * @param corners positions of marker corners on input image.
+     * (e.g std::vector&lt;std::vector&lt;cv::Point2f&gt; &gt; ). For N detected markers, the dimensions of
+     * this array should be Nx4. The order of the corners should be clockwise.
+     * @param ids vector of identifiers for markers in markersCorners .
+     * Optional, if not provided, ids are not painted.
+     * @param borderColor color of marker borders. Rest of colors (text color and first corner color)
+     * are calculated based on this one to improve visualization.
+     *
+     * Given an array of detected marker corners and its corresponding ids, this functions draws
+     * the markers in the image. The marker borders are painted and the markers identifiers if provided.
+     * Useful for debugging purposes.
+     */
+    public static void drawDetectedMarkers(Mat image, List<Mat> corners, Mat ids, Scalar borderColor) {
+        Mat corners_mat = Converters.vector_Mat_to_Mat(corners);
+        drawDetectedMarkers_0(image.nativeObj, corners_mat.nativeObj, ids.nativeObj, borderColor.val[0], borderColor.val[1], borderColor.val[2], borderColor.val[3]);
+    }
+
+    /**
+     * Draw detected markers in image
+     *
+     * @param image input/output image. It must have 1 or 3 channels. The number of channels is not altered.
+     * @param corners positions of marker corners on input image.
+     * (e.g std::vector&lt;std::vector&lt;cv::Point2f&gt; &gt; ). For N detected markers, the dimensions of
+     * this array should be Nx4. The order of the corners should be clockwise.
+     * @param ids vector of identifiers for markers in markersCorners .
+     * Optional, if not provided, ids are not painted.
+     * are calculated based on this one to improve visualization.
+     *
+     * Given an array of detected marker corners and its corresponding ids, this functions draws
+     * the markers in the image. The marker borders are painted and the markers identifiers if provided.
+     * Useful for debugging purposes.
+     */
+    public static void drawDetectedMarkers(Mat image, List<Mat> corners, Mat ids) {
+        Mat corners_mat = Converters.vector_Mat_to_Mat(corners);
+        drawDetectedMarkers_1(image.nativeObj, corners_mat.nativeObj, ids.nativeObj);
+    }
+
+    /**
+     * Draw detected markers in image
+     *
+     * @param image input/output image. It must have 1 or 3 channels. The number of channels is not altered.
+     * @param corners positions of marker corners on input image.
+     * (e.g std::vector&lt;std::vector&lt;cv::Point2f&gt; &gt; ). For N detected markers, the dimensions of
+     * this array should be Nx4. The order of the corners should be clockwise.
+     * Optional, if not provided, ids are not painted.
+     * are calculated based on this one to improve visualization.
+     *
+     * Given an array of detected marker corners and its corresponding ids, this functions draws
+     * the markers in the image. The marker borders are painted and the markers identifiers if provided.
+     * Useful for debugging purposes.
+     */
+    public static void drawDetectedMarkers(Mat image, List<Mat> corners) {
+        Mat corners_mat = Converters.vector_Mat_to_Mat(corners);
+        drawDetectedMarkers_2(image.nativeObj, corners_mat.nativeObj);
+    }
+
+
+    //
+    // C++:  void cv::aruco::generateImageMarker(Dictionary dictionary, int id, int sidePixels, Mat& img, int borderBits = 1)
+    //
+
+    /**
+     * Generate a canonical marker image
+     *
+     * @param dictionary dictionary of markers indicating the type of markers
+     * @param id identifier of the marker that will be returned. It has to be a valid id in the specified dictionary.
+     * @param sidePixels size of the image in pixels
+     * @param img output image with the marker
+     * @param borderBits width of the marker border.
+     *
+     * This function returns a marker image in its canonical form (i.e. ready to be printed)
+     */
+    public static void generateImageMarker(Dictionary dictionary, int id, int sidePixels, Mat img, int borderBits) {
+        generateImageMarker_0(dictionary.nativeObj, id, sidePixels, img.nativeObj, borderBits);
+    }
+
+    /**
+     * Generate a canonical marker image
+     *
+     * @param dictionary dictionary of markers indicating the type of markers
+     * @param id identifier of the marker that will be returned. It has to be a valid id in the specified dictionary.
+     * @param sidePixels size of the image in pixels
+     * @param img output image with the marker
+     *
+     * This function returns a marker image in its canonical form (i.e. ready to be printed)
+     */
+    public static void generateImageMarker(Dictionary dictionary, int id, int sidePixels, Mat img) {
+        generateImageMarker_1(dictionary.nativeObj, id, sidePixels, img.nativeObj);
+    }
+
+
+    //
     // C++:  Dictionary cv::aruco::getPredefinedDictionary(int dict)
     //
 
@@ -271,110 +370,20 @@ public class Objdetect {
     }
 
 
-    //
-    // C++:  void cv::aruco::drawDetectedMarkers(Mat& image, vector_Mat corners, Mat ids = Mat(), Scalar borderColor = Scalar(0, 255, 0))
-    //
-
-    /**
-     * Draw detected markers in image
-     *
-     * @param image input/output image. It must have 1 or 3 channels. The number of channels is not altered.
-     * @param corners positions of marker corners on input image.
-     * (e.g std::vector&lt;std::vector&lt;cv::Point2f&gt; &gt; ). For N detected markers, the dimensions of
-     * this array should be Nx4. The order of the corners should be clockwise.
-     * @param ids vector of identifiers for markers in markersCorners .
-     * Optional, if not provided, ids are not painted.
-     * @param borderColor color of marker borders. Rest of colors (text color and first corner color)
-     * are calculated based on this one to improve visualization.
-     *
-     * Given an array of detected marker corners and its corresponding ids, this functions draws
-     * the markers in the image. The marker borders are painted and the markers identifiers if provided.
-     * Useful for debugging purposes.
-     */
-    public static void drawDetectedMarkers(Mat image, List<Mat> corners, Mat ids, Scalar borderColor) {
-        Mat corners_mat = Converters.vector_Mat_to_Mat(corners);
-        drawDetectedMarkers_0(image.nativeObj, corners_mat.nativeObj, ids.nativeObj, borderColor.val[0], borderColor.val[1], borderColor.val[2], borderColor.val[3]);
-    }
-
-    /**
-     * Draw detected markers in image
-     *
-     * @param image input/output image. It must have 1 or 3 channels. The number of channels is not altered.
-     * @param corners positions of marker corners on input image.
-     * (e.g std::vector&lt;std::vector&lt;cv::Point2f&gt; &gt; ). For N detected markers, the dimensions of
-     * this array should be Nx4. The order of the corners should be clockwise.
-     * @param ids vector of identifiers for markers in markersCorners .
-     * Optional, if not provided, ids are not painted.
-     * are calculated based on this one to improve visualization.
-     *
-     * Given an array of detected marker corners and its corresponding ids, this functions draws
-     * the markers in the image. The marker borders are painted and the markers identifiers if provided.
-     * Useful for debugging purposes.
-     */
-    public static void drawDetectedMarkers(Mat image, List<Mat> corners, Mat ids) {
-        Mat corners_mat = Converters.vector_Mat_to_Mat(corners);
-        drawDetectedMarkers_1(image.nativeObj, corners_mat.nativeObj, ids.nativeObj);
-    }
-
-    /**
-     * Draw detected markers in image
-     *
-     * @param image input/output image. It must have 1 or 3 channels. The number of channels is not altered.
-     * @param corners positions of marker corners on input image.
-     * (e.g std::vector&lt;std::vector&lt;cv::Point2f&gt; &gt; ). For N detected markers, the dimensions of
-     * this array should be Nx4. The order of the corners should be clockwise.
-     * Optional, if not provided, ids are not painted.
-     * are calculated based on this one to improve visualization.
-     *
-     * Given an array of detected marker corners and its corresponding ids, this functions draws
-     * the markers in the image. The marker borders are painted and the markers identifiers if provided.
-     * Useful for debugging purposes.
-     */
-    public static void drawDetectedMarkers(Mat image, List<Mat> corners) {
-        Mat corners_mat = Converters.vector_Mat_to_Mat(corners);
-        drawDetectedMarkers_2(image.nativeObj, corners_mat.nativeObj);
-    }
-
-
-    //
-    // C++:  void cv::aruco::generateImageMarker(Dictionary dictionary, int id, int sidePixels, Mat& img, int borderBits = 1)
-    //
-
-    /**
-     * Generate a canonical marker image
-     *
-     * @param dictionary dictionary of markers indicating the type of markers
-     * @param id identifier of the marker that will be returned. It has to be a valid id in the specified dictionary.
-     * @param sidePixels size of the image in pixels
-     * @param img output image with the marker
-     * @param borderBits width of the marker border.
-     *
-     * This function returns a marker image in its canonical form (i.e. ready to be printed)
-     */
-    public static void generateImageMarker(Dictionary dictionary, int id, int sidePixels, Mat img, int borderBits) {
-        generateImageMarker_0(dictionary.nativeObj, id, sidePixels, img.nativeObj, borderBits);
-    }
-
-    /**
-     * Generate a canonical marker image
-     *
-     * @param dictionary dictionary of markers indicating the type of markers
-     * @param id identifier of the marker that will be returned. It has to be a valid id in the specified dictionary.
-     * @param sidePixels size of the image in pixels
-     * @param img output image with the marker
-     *
-     * This function returns a marker image in its canonical form (i.e. ready to be printed)
-     */
-    public static void generateImageMarker(Dictionary dictionary, int id, int sidePixels, Mat img) {
-        generateImageMarker_1(dictionary.nativeObj, id, sidePixels, img.nativeObj);
-    }
-
-
 
 
     // C++:  void cv::groupRectangles(vector_Rect& rectList, vector_int& weights, int groupThreshold, double eps = 0.2)
     private static native void groupRectangles_0(long rectList_mat_nativeObj, long weights_mat_nativeObj, int groupThreshold, double eps);
     private static native void groupRectangles_1(long rectList_mat_nativeObj, long weights_mat_nativeObj, int groupThreshold);
+
+    // C++:  void cv::aruco::drawDetectedMarkers(Mat& image, vector_Mat corners, Mat ids = Mat(), Scalar borderColor = Scalar(0, 255, 0))
+    private static native void drawDetectedMarkers_0(long image_nativeObj, long corners_mat_nativeObj, long ids_nativeObj, double borderColor_val0, double borderColor_val1, double borderColor_val2, double borderColor_val3);
+    private static native void drawDetectedMarkers_1(long image_nativeObj, long corners_mat_nativeObj, long ids_nativeObj);
+    private static native void drawDetectedMarkers_2(long image_nativeObj, long corners_mat_nativeObj);
+
+    // C++:  void cv::aruco::generateImageMarker(Dictionary dictionary, int id, int sidePixels, Mat& img, int borderBits = 1)
+    private static native void generateImageMarker_0(long dictionary_nativeObj, int id, int sidePixels, long img_nativeObj, int borderBits);
+    private static native void generateImageMarker_1(long dictionary_nativeObj, int id, int sidePixels, long img_nativeObj);
 
     // C++:  Dictionary cv::aruco::getPredefinedDictionary(int dict)
     private static native long getPredefinedDictionary_0(int dict);
@@ -393,14 +402,5 @@ public class Objdetect {
     private static native void drawDetectedDiamonds_0(long image_nativeObj, long diamondCorners_mat_nativeObj, long diamondIds_nativeObj, double borderColor_val0, double borderColor_val1, double borderColor_val2, double borderColor_val3);
     private static native void drawDetectedDiamonds_1(long image_nativeObj, long diamondCorners_mat_nativeObj, long diamondIds_nativeObj);
     private static native void drawDetectedDiamonds_2(long image_nativeObj, long diamondCorners_mat_nativeObj);
-
-    // C++:  void cv::aruco::drawDetectedMarkers(Mat& image, vector_Mat corners, Mat ids = Mat(), Scalar borderColor = Scalar(0, 255, 0))
-    private static native void drawDetectedMarkers_0(long image_nativeObj, long corners_mat_nativeObj, long ids_nativeObj, double borderColor_val0, double borderColor_val1, double borderColor_val2, double borderColor_val3);
-    private static native void drawDetectedMarkers_1(long image_nativeObj, long corners_mat_nativeObj, long ids_nativeObj);
-    private static native void drawDetectedMarkers_2(long image_nativeObj, long corners_mat_nativeObj);
-
-    // C++:  void cv::aruco::generateImageMarker(Dictionary dictionary, int id, int sidePixels, Mat& img, int borderBits = 1)
-    private static native void generateImageMarker_0(long dictionary_nativeObj, int id, int sidePixels, long img_nativeObj, int borderBits);
-    private static native void generateImageMarker_1(long dictionary_nativeObj, int id, int sidePixels, long img_nativeObj);
 
 }

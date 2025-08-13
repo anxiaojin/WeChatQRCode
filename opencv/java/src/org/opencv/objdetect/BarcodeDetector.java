@@ -6,6 +6,7 @@ package org.opencv.objdetect;
 import java.util.ArrayList;
 import java.util.List;
 import org.opencv.core.Mat;
+import org.opencv.objdetect.GraphicalCodeDetector;
 import org.opencv.utils.Converters;
 
 // C++: class BarcodeDetector
